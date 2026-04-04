@@ -1,11 +1,11 @@
 import json
 import os
-import re
 from datetime import datetime
 
 from scanner import scan_permissions, PERMISSIONS_RISK
-from js_analyzer import analyze_js, SUSPICIOUS_PATTERNS
+from js_analyzer import analyze_js
 from network_checker import extract_urls, flag_suspicious
+
 
 def generate_report(extension_path):
     print("=" * 60)
@@ -17,7 +17,7 @@ def generate_report(extension_path):
     if not os.path.exists(manifest_path):
         print("[!] No manifest.json found - cannot audit this extension")
         return
-    
+
     print("\n[1] PERMISSION ANALYSIS")
     print("-" * 40)
     scan_permissions(manifest_path)
@@ -76,5 +76,6 @@ def generate_report(extension_path):
     print(f" Suspicious URLs:       {len(flagged)}")
     print(f"\n OVERALL RISK: {overall}")
     print(f"\n" + "=" * 60)
+
 
 generate_report("test_extension")

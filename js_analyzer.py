@@ -1,4 +1,4 @@
-import os 
+import os
 import re
 
 SUSPICIOUS_PATTERNS = {
@@ -21,6 +21,7 @@ SUSPICIOUS_PATTERNS = {
         (r"chrome\.history", "history API usage"),
     ]
 }
+
 
 def analyze_js(folder_path):
     findings = []
@@ -45,6 +46,7 @@ def analyze_js(folder_path):
                                 "count": len(matches)
                             })
     return findings
+
 
 if __name__ == "__main__":
     folder_path = "test_extension"

@@ -1,8 +1,9 @@
-import os 
+import os
 import re
 
 SUSPICIOUS_TLDS = [".ru", ".cn", ".tk", ".ml", ".ga", ".cf", ".gq"]
 SUSPICIOUS_KEYWORDS = ["collect", "steal", "exfil", "track", "log", "grab"]
+
 
 def extract_urls(folder_path):
     urls_found = []
@@ -14,15 +15,16 @@ def extract_urls(folder_path):
 
                 with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
                     content = f.read()
-                
+
                 urls = re.findall(r'https?://[^\s\'"<>]+', content)
                 for url in urls:
                     urls_found.append({
                         "file": filepath,
                         "url": url
                     })
-                
+
     return urls_found
+
 
 def flag_suspicious(urls):
     flagged = []
@@ -33,7 +35,7 @@ def flag_suspicious(urls):
         for tld in SUSPICIOUS_TLDS:
             if tld in url:
                 reasons.append(f"suspicious TLD: {tld}")
-        
+
         for keyword in SUSPICIOUS_KEYWORDS:
             if keyword in url.lower():
                 reasons.append(f"suspicious keyword: {keyword}")
@@ -44,8 +46,9 @@ def flag_suspicious(urls):
                 "url": url,
                 "reasons": reasons
             })
-    
+
     return flagged
+
 
 if __name__ == "__main__":
     folder_path = "test_extension"
