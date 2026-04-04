@@ -1,2 +1,2 @@
-- name: Smoke test
+name: Smoke test
   run: python -c "import json; import os; print('All imports OK')"
