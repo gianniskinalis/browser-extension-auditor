@@ -22,6 +22,20 @@ scanner.py + js_analyzer.py + network_checker.py → report.py
 ## Usage
 python3 report.py
 
+## Docker
+
+You can run this tool inside a Docker container without installing any dependencies locally.
+
+**Build the image:**
+```bash
+docker build -t browser-extension-auditor .
+```
+
+**Run the container:**
+```bash
+docker run browser-extension-auditor
+```
+
 ## Disclaimer
 This tool is built for defensive security research purposes only.
 
