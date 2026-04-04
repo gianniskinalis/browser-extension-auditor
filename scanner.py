@@ -1,5 +1,4 @@
 import json
-import os
 
 PERMISSIONS_RISK = {
     "high": [
@@ -28,6 +27,7 @@ PERMISSIONS_RISK = {
         "idle"
     ]
 }
+
 
 def scan_permissions(manifest_path):
     with open(manifest_path, "r", encoding="utf-8") as f:
@@ -64,6 +64,7 @@ def scan_permissions(manifest_path):
     print(f"  Low risk:  {low if low else 'None'}")
     print(f"  Uknown:  {uknown if uknown else 'None'}")
     print(f"\nRisk level: {risk}")
+
 
 if __name__ == "__main__":
     manifest_path = "test_extension/manifest.json"

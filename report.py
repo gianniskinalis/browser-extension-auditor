@@ -75,7 +75,7 @@ def generate_report(extension_path):
     print(f" High risk JS patterns: {len(high_js)}")
     print(f" Suspicious URLs:       {len(flagged)}")
     print(f"\n OVERALL RISK: {overall}")
-    print(f"\n" + "=" * 60)
+    print("\n" + "=" * 60)
 
 
 generate_report("test_extension")
